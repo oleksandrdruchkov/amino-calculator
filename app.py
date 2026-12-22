@@ -16,7 +16,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from presets import PRESETS
-from ui_state import keep_calculator_state
+from ui_state import browser_language, keep_calculator_state
 
 # ---------------------------------------------------------
 # 1. PAGE CONFIGURATION & MOBILE-FIRST ADAPTIVE STYLES
@@ -1516,7 +1516,7 @@ st.divider()
 with st.container(key="article_link"):
     st.page_link(
         "pages/amino_acids.py",
-        label="About amino acids · Про амінокислоти",
+        label={"uk": "Про амінокислоти", "en": "About amino acids"}[browser_language()],
         icon="📖",
         width="stretch",
     )
