@@ -1351,32 +1351,6 @@ if cart:
         )
         st.caption("Dashed blue line = 100%.")
 
-        AA_EXTRA_GROUPS = {
-            "Conditionally essential": [
-                ("Arginine", "arginine"),
-                ("Glycine", "glycine"),
-                ("Proline", "proline"),
-            ],
-            "Non-essential": [
-                ("Alanine", "alanine"),
-                ("Aspartic acid", "aspartic_acid"),
-                ("Glutamic acid", "glutamic_acid"),
-                ("Serine", "serine"),
-            ],
-        }
-
-        with st.expander("Other amino acids (no WHO target)"):
-            for group, items in AA_EXTRA_GROUPS.items():
-                st.markdown(f"**{group}**")
-                for label, col in items:
-                    have, n = coverage(col)
-                    if have == 0:
-                        st.write(f"- {label}: no data")
-                    else:
-                        mark = "*" if have < n else ""
-                        st.write(f"- {label}: {sum_nutrient(col) * 1000:.0f} mg{mark}")
-            st.caption("* = value missing for some foods in the plan.")
-
     with tab_macros:
         mc1, mc2 = st.columns(2)
         with mc1:
