@@ -31,7 +31,7 @@ st.markdown(
     """
 <style>
     .block-container {
-        padding-top: 1.0rem !important;
+        padding-top: 3.5rem !important;
         padding-bottom: 2.0rem !important;
         padding-left: 0.8rem !important;
         padding-right: 0.8rem !important;
@@ -46,6 +46,7 @@ st.markdown(
     div[data-testid="stMetricValue"] { font-size: 1.35rem !important; }
     div[data-testid="stMetricLabel"] { font-size: 0.85rem !important; opacity: 0.85; }
     .stButton button { width: 100% !important; border-radius: 6px !important; }
+    video { border-radius: 16px; background: #1a1917; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -737,26 +738,30 @@ except Exception as exc:  # noqa: BLE001
 # ---------------------------------------------------------
 # 3. ШАПКА ТА ПРОФІЛЬ
 # ---------------------------------------------------------
-st.title("🥗 AminoCalc")
-st.caption(
-    "Amino Acid Score & Micronutrient Profiler • WHO/FAO 2007 adult reference"
-    " pattern (>18 y) • 7 open food composition databases"
-)
-
-with st.expander("⚙️ Your Profile & Targets", expanded=False):
-    col_w, col_p = st.columns(2)
-    with col_w:
-        body_weight = st.number_input(
-            "Body Weight (kg)", min_value=30.0, max_value=200.0, value=75.0, step=0.5
-        )
-    with col_p:
-        protein_target_per_kg = st.number_input(
-            "Target Protein (g/kg)", min_value=0.8, max_value=3.5, value=1.2, step=0.1
-        )
-    target_protein_total = body_weight * protein_target_per_kg
-    st.info(
-        f"Daily Target: **{target_protein_total:.1f} g** ({protein_target_per_kg} g/kg)"
+col_video, col_head = st.columns([2, 5], vertical_alignment="center")
+with col_video:
+    # the video carries the app name, so there is no separate st.title
+    st.video("assets/amino20.mp4", autoplay=True, loop=True, muted=True)
+with col_head:
+    st.caption(
+        "Amino Acid Score & Micronutrient Profiler • WHO/FAO 2007 adult reference"
+        " pattern (>18 y) • 7 open food composition databases"
     )
+
+    with st.expander("⚙️ Your Profile & Targets", expanded=False):
+        col_w, col_p = st.columns(2)
+        with col_w:
+            body_weight = st.number_input(
+                "Body Weight (kg)", min_value=30.0, max_value=200.0, value=75.0, step=0.5
+            )
+        with col_p:
+            protein_target_per_kg = st.number_input(
+                "Target Protein (g/kg)", min_value=0.8, max_value=3.5, value=1.2, step=0.1
+            )
+        target_protein_total = body_weight * protein_target_per_kg
+        st.info(
+            f"Daily Target: **{target_protein_total:.1f} g** ({protein_target_per_kg} g/kg)"
+        )
 
 if "cart" not in st.session_state:
     st.session_state.cart = []
