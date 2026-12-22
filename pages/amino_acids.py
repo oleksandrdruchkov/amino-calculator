@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from ui_state import keep_calculator_state
+from ui_state import browser_language, keep_calculator_state
 
 st.set_page_config(
     page_title="Amino acids | AminoCalc",
@@ -143,7 +143,7 @@ NOTE = {
 if "article_lang" not in st.session_state:
     requested = st.query_params.get("lang")
     if requested not in LANGUAGES:
-        requested = "uk" if (st.context.locale or "").lower().startswith("uk") else "en"
+        requested = browser_language()
     st.session_state.article_lang = requested
 
 lang = st.radio(

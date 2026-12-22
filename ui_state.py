@@ -1,8 +1,13 @@
-"""Profile inputs shared by the calculator and the article page."""
+"""Profile inputs and language shared by the calculator and the article page."""
 
 import streamlit as st
 
 PROFILE_DEFAULTS = {"body_weight": 75.0, "protein_target_per_kg": 1.2}
+
+
+def browser_language():
+    """Ukrainian for a Ukrainian browser, English for everyone else."""
+    return "uk" if (st.context.locale or "").lower().startswith("uk") else "en"
 
 
 def keep_calculator_state():
