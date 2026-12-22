@@ -16,6 +16,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from presets import PRESETS
+from ui_state import keep_calculator_state
 
 # ---------------------------------------------------------
 # 1. PAGE CONFIGURATION & MOBILE-FIRST ADAPTIVE STYLES
@@ -46,6 +47,12 @@ st.markdown(
     div[data-testid="stMetricValue"] { font-size: 1.35rem !important; }
     div[data-testid="stMetricLabel"] { font-size: 0.85rem !important; opacity: 0.85; }
     .stButton button { width: 100% !important; border-radius: 6px !important; }
+    .st-key-article_link a {
+        justify-content: center;
+        border: 1px solid rgba(125, 125, 125, 0.4);
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+    }
     video { border-radius: 16px; background: #1a1917; }
 </style>
 """,
@@ -738,6 +745,8 @@ except Exception as exc:  # noqa: BLE001
 # ---------------------------------------------------------
 # 3. ШАПКА ТА ПРОФІЛЬ
 # ---------------------------------------------------------
+keep_calculator_state()
+
 col_video, col_head = st.columns([2, 5], vertical_alignment="center")
 with col_video:
     # the video carries the app name, so there is no separate st.title
@@ -752,11 +761,13 @@ with col_head:
         col_w, col_p = st.columns(2)
         with col_w:
             body_weight = st.number_input(
-                "Body Weight (kg)", min_value=30.0, max_value=200.0, value=75.0, step=0.5
+                "Body Weight (kg)", min_value=30.0, max_value=200.0, step=0.5,
+                key="body_weight",
             )
         with col_p:
             protein_target_per_kg = st.number_input(
-                "Target Protein (g/kg)", min_value=0.8, max_value=3.5, value=1.2, step=0.1
+                "Target Protein (g/kg)", min_value=0.8, max_value=3.5, step=0.1,
+                key="protein_target_per_kg",
             )
         target_protein_total = body_weight * protein_target_per_kg
         st.info(
@@ -1528,6 +1539,13 @@ if cart:
 # ПІДВАЛ (ВІДОБРАЖАЄТЬСЯ ЗАВЖДИ)
 # ---------------------------------------------------------
 st.divider()
+with st.container(key="article_link"):
+    st.page_link(
+        "pages/amino_acids.py",
+        label="About amino acids · Про амінокислоти",
+        icon="📖",
+        width="stretch",
+    )
 st.caption(
     "Educational tool, not medical advice. Values come from open food composition"
     " databases and may be incomplete or estimated. Built with Python and Streamlit."

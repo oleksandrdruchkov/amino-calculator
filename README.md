@@ -100,9 +100,13 @@ Every record carries a grade assigned when the database was compiled. The app us
 ```
 .
 ├── app.py              # application: scoring, UI, print and PDF export
+├── pages/
+│   └── amino_acids.py  # short article about amino acids (Ukrainian and English)
+├── ui_state.py         # keeps calculator inputs when the article is opened
 ├── presets.py          # sample meals (PRESETS); add an entry to add a meal
 ├── requirements.txt
 └── .streamlit/
+    ├── config.toml
     └── secrets.toml.example
 ```
 
