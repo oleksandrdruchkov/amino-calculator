@@ -1526,5 +1526,5 @@ st.caption(
 )
 st.markdown(
     "Suggestions and feedback: "
-    "[tributylborane@gmail.com](mailto:tributylborane@gmail.com)"
+    "[druchkov.oleksandr@gmail.com](mailto:druchkov.oleksandr@gmail.com)"
 )
