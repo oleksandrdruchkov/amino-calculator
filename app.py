@@ -747,7 +747,7 @@ except Exception as exc:  # noqa: BLE001
 # ---------------------------------------------------------
 keep_calculator_state()
 
-col_video, col_head = st.columns([2, 5], vertical_alignment="center")
+col_video, col_head = st.columns([2, 5], gap="medium")
 with col_video:
     # the video carries the app name, so there is no separate st.title
     st.video("assets/amino20.mp4", autoplay=True, loop=True, muted=True)
@@ -780,30 +780,38 @@ if "cart" not in st.session_state:
 # ---------------------------------------------------------
 # 5. ВИБІР БАЗИ ТА ПОШУК
 # ---------------------------------------------------------
-st.subheader("1. Add Food Item")
+# the first step sits beside the video, so the header has no empty half
+with col_head:
+    st.subheader("1. Add Food Item")
 
-st.markdown("##### 📋 Sample meals")
-pc_serv, pc_mode = st.columns([1, 2])
-with pc_serv:
-    servings = st.number_input(
-        "Servings", min_value=0.5, max_value=5.0, value=1.0, step=0.5, key="preset_servings"
-    )
-with pc_mode:
-    preset_mode = st.radio(
-        "When loading a meal:",
-        ["Replace plan", "Add to plan"],
-        horizontal=True,
-        key="preset_mode",
-    )
-
-for _pkey, _pdata in PRESETS.items():
-    if st.button(_pdata["title"], key=f"preset_btn_{_pkey}", use_container_width=True):
-        st.session_state.preset_missing = load_preset(
-            _pkey, servings, replace=(preset_mode == "Replace plan")
+    st.markdown("##### 📋 Sample meals")
+    pc_serv, pc_mode = st.columns([1, 2])
+    with pc_serv:
+        servings = st.number_input(
+            "Servings", min_value=0.5, max_value=5.0, value=1.0, step=0.5,
+            key="preset_servings",
         )
-        st.session_state.last_preset = _pkey
-        st.session_state.last_preset_servings = servings
-        st.rerun()
+    with pc_mode:
+        preset_mode = st.radio(
+            "When loading a meal:",
+            ["Replace plan", "Add to plan"],
+            horizontal=True,
+            key="preset_mode",
+        )
+
+    # one row per pair keeps the order when the columns stack on a phone
+    _presets = list(PRESETS.items())
+    for _i in range(0, len(_presets), 2):
+        for _col, (_pkey, _pdata) in zip(st.columns(2), _presets[_i:_i + 2]):
+            if _col.button(
+                _pdata["title"], key=f"preset_btn_{_pkey}", use_container_width=True
+            ):
+                st.session_state.preset_missing = load_preset(
+                    _pkey, servings, replace=(preset_mode == "Replace plan")
+                )
+                st.session_state.last_preset = _pkey
+                st.session_state.last_preset_servings = servings
+                st.rerun()
 
 _last = st.session_state.get("last_preset")
 if _last in PRESETS:
