@@ -53,6 +53,12 @@ st.markdown(
         border-radius: 6px;
         padding: 0.5rem 1rem;
     }
+    @media (min-width: 641px) {
+        .st-key-header > div > [data-testid="stHorizontalBlock"],
+        .st-key-header > [data-testid="stHorizontalBlock"] {
+            flex-direction: row-reverse;
+        }
+    }
     video { border-radius: 16px; background: #1a1917; }
 </style>
 """,
@@ -747,7 +753,9 @@ except Exception as exc:  # noqa: BLE001
 # ---------------------------------------------------------
 keep_calculator_state()
 
-col_video, col_head = st.columns([2, 5], gap="medium")
+# the video comes first in the code so that a phone shows it on top;
+# on a wide screen the CSS above moves it to the right
+col_video, col_head = st.container(key="header").columns([2, 5], gap="medium")
 with col_video:
     # the video carries the app name, so there is no separate st.title
     st.video("assets/amino20.mp4", autoplay=True, loop=True, muted=True)
